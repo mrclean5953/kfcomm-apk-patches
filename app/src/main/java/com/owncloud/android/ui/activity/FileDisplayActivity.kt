@@ -869,11 +869,40 @@ class FileDisplayActivity :
         val match = DeepLinkHandler(userAccountManager).parseDeepLink(uri)
 
         when {
-            match == null -> handleDeepLink(uri)
+            match == null -> {
+                val folderPath = folderPathFromDeepLink(uri)
+                if (folderPath != null) {
+                    openFolderDeepLink(uri, folderPath)
+                } else {
+                    handleDeepLink(uri)
+                }
+            }
             match.users.isEmpty() -> SnackbarUtil.show(this, getString(R.string.associated_account_not_found))
             match.users.size == SINGLE_USER_SIZE -> openFileById(match.users.first(), match.fileId)
             else -> chooseUserAndOpenFile(match.users, match.fileId)
         }
+    }
+
+    /**
+     * Fork: Nextcloud web file-browser links look like
+     * https://<server>/apps/files/?dir=/Approvals — keep the folder path from the dir= parameter.
+     */
+    private fun folderPathFromDeepLink(uri: Uri): String? {
+        val path = uri.path ?: return null
+        if (!path.contains("/apps/files")) return null
+        return uri.getQueryParameter("dir")?.takeIf { it.isNotBlank() }
+    }
+
+    private fun openFolderDeepLink(uri: Uri, folderPath: String) {
+        val baseUrl = "${uri.scheme}://${uri.authority}".trimEnd('/')
+        val candidates = userAccountManager.allUsers.filter {
+            it.server.uri.toString().trimEnd('/') == baseUrl
+        }
+        val target = candidates.firstOrNull() ?: run {
+            SnackbarUtil.show(this, getString(R.string.associated_account_not_found))
+            return
+        }
+        openFileByPath(target, folderPath)
     }
 
     private fun chooseUserAndOpenFile(users: List<User>, fileId: String) {

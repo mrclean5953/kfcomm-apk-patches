@@ -272,6 +272,25 @@
                 <!-- path pattern to handle deep link -->
                 <data android:pathPattern="/app/..*" />
             </intent-filter>
+
+            <!-- Fork: verified app links for nextcloud.u.kfcomm.ca. Android 12+ cannot verify the
+                 wildcard host above, so this filter pins the concrete host (assetlinks.json is
+                 served at /.well-known/assetlinks.json). -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data android:scheme="https" />
+                <data android:host="nextcloud.u.kfcomm.ca" />
+                <data android:pathPrefix="/f/" />
+                <data android:pathPrefix="/index.php/f/" />
+                <data android:pathPrefix="/apps/files" />
+                <data android:pathPrefix="/index.php/apps/files" />
+                <data android:pathPrefix="/app/" />
+                <data android:pathPrefix="/index.php/app/" />
+            </intent-filter>
         </activity>
         <activity
             android:name=".ui.activity.ManageAccountsActivity"
