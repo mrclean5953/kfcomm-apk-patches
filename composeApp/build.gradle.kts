@@ -58,8 +58,8 @@ android {
             libs.versions.android.targetSdk
                 .get()
                 .toInt()
-        versionCode = 44
-        versionName = "1.2.3"
+        versionCode = System.getenv("KFCOMM_VERSION_CODE")?.toIntOrNull() ?: 44
+        versionName = System.getenv("KFCOMM_VERSION_NAME") ?: "1.2.3"
     }
     packaging {
         resources {
