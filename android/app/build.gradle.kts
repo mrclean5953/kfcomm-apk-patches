@@ -15,8 +15,8 @@ android {
         applicationId = "com.httpsms"
         minSdk = 28
         targetSdk = 37
-        versionCode = 1
-        versionName = gitHash.getOrElse("unknown")
+        versionCode = System.getenv("HTTPSMS_VERSION_CODE")?.toIntOrNull() ?: 1
+        versionName = System.getenv("HTTPSMS_VERSION_NAME") ?: gitHash.getOrElse("unknown")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
