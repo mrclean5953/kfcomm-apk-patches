@@ -166,8 +166,8 @@ android {
         // distribution.
         minSdk = maxOf(flutter.minSdkVersion, 24)
         targetSdk = flutter.targetSdkVersion
-        versionCode = flutter.versionCode
-        versionName = flutter.versionName
+        versionCode = System.getenv("KFCOMM_VERSION_CODE")?.toInt() ?: flutter.versionCode
+        versionName = System.getenv("KFCOMM_VERSION_NAME") ?: flutter.versionName
 
         // Replaces the Flutter plugin's list (every ABI Flutter supports) with
         // the ones asked for: see `targetAbis` above.
