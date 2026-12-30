@@ -22,8 +22,8 @@ android {
         applicationId = "io.music_assistant.client"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
-        versionCode = 22
-        versionName = appVersionName
+        versionCode = System.getenv("KFCOMM_VERSION_CODE")?.toInt() ?: 22
+        versionName = System.getenv("KFCOMM_VERSION_NAME") ?: appVersionName
     }
     // `play` is the Google Play build. `fdroid` has no Google Play services: it binds no watch
     // link and no QR scanner (`storeModule`). CI checks its runtime classpath for them.
