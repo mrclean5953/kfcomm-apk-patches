@@ -46,7 +46,7 @@ data object API_KEY : StringPref(
 }
 
 data object HOST_NAME : StringPref(
-    defaultValue = "",
+    defaultValue = "http://192.168.86.202:2283",
     titleRes = R.string.server_url_text,
     summaryRes = R.string.server_url_text,
 ) {

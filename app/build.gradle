@@ -13,14 +13,17 @@ plugins {
     alias libs.plugins.roborazzi
 }
 
+def kfcommVersionCode = System.getenv("KFCOMM_VERSION_CODE") != null ? System.getenv("KFCOMM_VERSION_CODE").toInteger() : 168
+def kfcommVersionName = System.getenv("KFCOMM_VERSION_NAME") ?: "8.9.0"
+
 android {
     compileSdk = 37
     defaultConfig {
         applicationId "nl.giejay.android.tv.immich"
         minSdkVersion 24
         targetSdkVersion 37
-        versionCode 168
-        versionName "8.9.0"
+        versionCode kfcommVersionCode
+        versionName kfcommVersionName
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         testOptions.unitTests.includeAndroidResources = true

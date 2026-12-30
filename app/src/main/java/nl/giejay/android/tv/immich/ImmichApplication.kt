@@ -46,7 +46,7 @@ class ImmichApplication : Application() {
         appContext = this
         PreferenceManager.init(this)
 
-        if (BuildConfig.DEBUG) {
+        if (BuildConfig.DEBUG || FirebaseApp.getApps(this).isEmpty()) {
             Timber.plant(Timber.DebugTree())
         } else {
             Timber.plant(CrashReportingTree())
