@@ -32,6 +32,7 @@ class SetupStep1ServerUrl : SetupGuidedStepSupportFragment() {
                 .Builder(requireContext())
                 .id(SetupFragment.ACTION_SERVER_URL)
                 .title("Server URL")
+                .description("https://stash.u.kfcomm.ca")
                 .descriptionInputType(InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI)
                 .descriptionEditable(true)
                 .hasNext(true)

@@ -74,7 +74,7 @@ fun AddServer(
 
     val testButtonFocusRequester = remember { FocusRequester() }
 
-    var serverUrl by remember { mutableStateOf("") }
+    var serverUrl by remember { mutableStateOf("https://stash.u.kfcomm.ca") }
     var username by remember { mutableStateOf("") }
     var apiKey by remember { mutableStateOf<String?>(null) }
     var showApiKey by remember { mutableStateOf(false) }
