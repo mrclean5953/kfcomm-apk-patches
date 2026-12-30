@@ -22,6 +22,9 @@ kotlin {
   jvmToolchain(17)
 }
 
+def kfcommVersionCode = System.getenv("KFCOMM_VERSION_CODE") != null ? System.getenv("KFCOMM_VERSION_CODE").toInteger() : 122
+def kfcommVersionName = System.getenv("KFCOMM_VERSION_NAME") ?: "0.14.3-beta"
+
 android {
   namespace 'com.audiobookshelf.app'
   buildFeatures {
@@ -36,8 +39,8 @@ android {
     applicationId "com.audiobookshelf.app"
     minSdkVersion rootProject.ext.minSdkVersion
     targetSdkVersion rootProject.ext.targetSdkVersion
-    versionCode 122
-    versionName "0.14.3-beta"
+    versionCode kfcommVersionCode
+    versionName kfcommVersionName
     testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     manifestPlaceholders = [
       "appAuthRedirectScheme": "com.audiobookshelf.app"
@@ -48,6 +51,14 @@ android {
       ignoreAssetsPattern '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
     }
   }
+  signingConfigs {
+    release {
+      storeFile file(System.getenv("RELEASE_KEYSTORE_PATH") ?: "keystore")
+      storePassword System.getenv("RELEASE_KEYSTORE_PASSWORD") ?: ""
+      keyAlias System.getenv("RELEASE_KEY_ALIAS") ?: ""
+      keyPassword System.getenv("RELEASE_KEY_PASSWORD") ?: ""
+    }
+  }
   buildTypes {
     debug {
       applicationIdSuffix ".debug"
@@ -56,6 +67,7 @@ android {
       proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
     }
     release {
+      signingConfig signingConfigs.release
       minifyEnabled false
       proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
     }

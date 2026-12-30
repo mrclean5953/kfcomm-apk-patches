@@ -106,7 +106,7 @@ export default {
       showAuth: false,
       processing: false,
       serverConfig: {
-        address: null,
+        address: 'https://audiobooks.u.kfcomm.ca',
         version: null,
         username: null,
         customHeaders: null
@@ -517,7 +517,7 @@ export default {
     async newServerConfigClick() {
       await this.$hapticsImpact()
       this.serverConfig = {
-        address: '',
+        address: 'https://audiobooks.u.kfcomm.ca',
         userId: '',
         username: ''
       }
