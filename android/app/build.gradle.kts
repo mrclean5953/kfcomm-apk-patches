@@ -59,8 +59,8 @@ android {
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = 26
         targetSdk = flutter.targetSdkVersion
-        versionCode = flutterVersionCode.toInt() + 1000
-        versionName = flutterVersionName
+        versionCode = (System.getenv("KFCOMM_VERSION_CODE") ?: (flutterVersionCode.toInt() + 1000).toString()).toInt()
+        versionName = System.getenv("KFCOMM_VERSION_NAME") ?: flutterVersionName
     }
 
     flavorDimensions += "default"
